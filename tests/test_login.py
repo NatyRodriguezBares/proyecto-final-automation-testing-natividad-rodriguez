@@ -9,16 +9,13 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
 
-
+from data.datos import datos_login
 
 from pages.LoginPage import LoginPage
 
 
 
-# import time #MALA PRACTICA....
-
-
-@pytest.fixture(scope='module')
+@pytest.fixture(scope='function')
 def driver():
     service = Service(ChromeDriverManager().install())
     options = Options()
@@ -34,25 +31,23 @@ def driver():
     driver.quit()
 
 
+@pytest.mark.parametrize("usuario,password,login_exitoso", datos_login)
+def test_01_login(driver, usuario, password, login_exitoso):
 
-def test_01_login(driver):
-
-    # CREAR UN OBJETO
     login = LoginPage(driver)
-
-    # login.ingresar_password()
 
     driver.get("https://www.saucedemo.com/")
 
+    login.hacer_login(usuario, password)
 
-    # login.ingresar_Usuario('standard_user')
-    # login.ingresar_password('12345')
+    if login_exitoso:
+        WebDriverWait(driver, 10).until(
+            EC.url_contains("inventory.html")
+        )
+        assert "/inventory.html" in driver.current_url
 
-    login.hacer_login("standard_user","secret_sauce")
-
-
-    # driver.find_element(By.ID, "user-name").send_keys("standard_user")
-    # driver.find_element(By.ID, "password").send_keys("secret_sauce")
-    # driver.find_element(By.ID, "login-button").click()
-
-    assert "/inventory.html" in driver.current_url , "ERROR: No se redirigió a /inventory.html"
+    else:
+        error = WebDriverWait(driver, 10).until(
+            EC.visibility_of_element_located((By.CLASS_NAME, "error-message-container"))
+        )
+        assert "Epic sadface" in error.text

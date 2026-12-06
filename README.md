@@ -1,54 +1,86 @@
-# Pre-entrega - Automation Testing
+# Automatización de pruebas — SauceDemo y JSONPlaceholder
 
-## ¿De qué va el proyecto?
+Suite de pruebas automatizadas para validar los flujos principales de [SauceDemo](https://www.saucedemo.com/) en el navegador y cubrir operaciones básicas de API contra JSONPlaceholder.
+git status
 
-Este proyecto consiste en hacer pruebas automatizadas en la web SauceDemo para comprobar que las funciones principales funcionan correctamente.
+## Stack
 
-## Herramientas utilizadas
+- **Python**
+- **Selenium** para automatización web
+- **Pytest** para correr y organizar los tests
+- **WebDriver Manager** para manejar el driver de Chrome
+- **Pytest HTML** para el reporte de resultados
+- **Requests** para las pruebas de API
 
-- Python
-- Selenium
-- Pytest
-- WebDriver Manager
-- Pytest HTML
+## Estructura
 
-## Carpetas y archivos
+- `tests/`: tests de login, inventario, carrito y API.
+- `pages/`: clases bajo Page Object Model (`LoginPage`, `InventoryPage`, `CartPage`).
+- `data/`: datos de prueba en CSV y JSON.
+- `utils/`: utilidades, entre ellas el logger de ejecución.
+- `reports/`: reporte HTML, logs y capturas de pantalla cuando falla un test.
+- `requirements.txt`: dependencias del proyecto.
+- `pytest.ini`: configuración de Pytest.
 
-- `tests/`: contiene las pruebas que he ido haciendo.
-- `pages/`: contiene la página de inicio de sesión.
-- `utils/`: contiene la configuración de los registros de ejecución.
-- `reports/`: aquí se guardan el informe HTML, los registros y las capturas cuando una prueba falla.
-- `requirements.txt`: lista de las dependencias necesarias.
-- `datos/`: se puede utilizar si más adelante necesito datos externos.
+## Instalación
 
-## Cómo instalarlo
+Con el repositorio clonado o descargado y una terminal abierta en la carpeta raíz:
 
-Primero hay que descargar el proyecto y abrirlo desde la terminal. Después, crear y activar un entorno virtual e instalar las dependencias.
+Crear el entorno virtual:
 
-En Windows, para crear el entorno virtual:
+```bash
+python -m venv .venv
+```
 
-`python -m venv .venv`
+Activarlo desde Git Bash:
 
-Para activarlo desde Git Bash:
+```bash
+source .venv/Scripts/activate
+```
 
-`source .venv/Scripts/activate`
+Instalar las dependencias:
 
-Después, instalar las dependencias con este comando:
+```bash
+python -m pip install -r requirements.txt
+```
 
-`python -m pip install -r requirements.txt`
+## Ejecución
 
-## Cómo ejecutar las pruebas
+Desde la carpeta raíz del proyecto:
 
-Desde la carpeta principal del proyecto, ejecutar:
+```bash
+python -m pytest -v
+```
 
-`python -m pytest tests/ -v --html=reports/reporte.html --self-contained-html`
+La configuración de `pytest.ini` genera el reporte HTML al terminar la ejecución.
 
-## Informes y evidencias
+## Casos cubiertos (21 tests)
 
-El proyecto genera un informe HTML con los resultados de las pruebas. También guarda un registro de ejecución y hace capturas de pantalla cuando alguna prueba falla.
+### UI (Selenium)
 
-- Informe: `reports/reporte.html`
-- Registro: `reports/ejecucion.log`
-- Capturas: `reports/capturas/`
+- Login con distintos usuarios y cierre de sesión.
+- Carga y validación de elementos del inventario.
+- Ordenamiento de productos por precio.
+- Agregar productos al carrito, validar el contador y revisar el contenido.
+- Carga de datos desde archivos CSV y JSON.
 
-Actualmente hay 10 pruebas automatizadas que comprueban el inicio de sesión, los productos, el carrito, el orden de los precios y el cierre de sesión.
+### API (Requests)
+
+- GET de usuario.
+- POST para crear usuario.
+- DELETE para eliminar usuario.
+- Validación de respuesta ante un usuario inexistente.
+
+## Reportes y logs
+
+Al ejecutar la suite se generan:
+
+- **Reporte HTML:** `reports/reporte.html`
+- **Log:** `reports/ejecucion.log`
+- **Capturas en fallos:** `reports/capturas/` (se adjuntan al reporte HTML).
+
+## Estado
+
+Última corrida completa: **21/21 pruebas aprobadas**.
+
+El proyecto incluye POM, parametrización, lectura de datos externos, pruebas UI y pruebas de API.

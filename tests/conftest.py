@@ -1,7 +1,8 @@
 import os
 from datetime import datetime
-
+import pytest_html
 import pytest
+import base64
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.chrome.options import Options
@@ -14,6 +15,7 @@ from utils.logger import logger
 def driver():
     service = Service(ChromeDriverManager().install())
     options = Options()
+    options.add_argument("--disable-features=PasswordLeakDetection")
     options.add_argument('--lang=es')
 
     driver = webdriver.Chrome(service=service, options=options)
@@ -49,4 +51,13 @@ def pytest_runtest_makereport(item, call):
             archivo = f"reports/capturas/error_{item.name}_{fecha}.png"
 
             driver.save_screenshot(archivo)
+            with open(archivo, "rb") as imagen:
+                imagen_base64 = base64.b64encode(imagen.read()).decode("utf-8")
+
+            report.extras = getattr(report, "extras", [])
+            report.extras.append(
+                pytest_html.extras.html(
+                    f'<img src="data:image/png;base64,{imagen_base64}" width="600">'
+                )
+            )
             print(f"\nCaptura guardada en: {archivo}")

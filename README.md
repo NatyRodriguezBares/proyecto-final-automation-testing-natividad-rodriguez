@@ -84,3 +84,4 @@ Al ejecutar la suite se generan:
 Última corrida completa: **21/21 pruebas aprobadas**.
 
 El proyecto incluye POM, parametrización, lectura de datos externos, pruebas UI y pruebas de API.
+Las pruebas de API se ejecutan mediante la librería Requests y validan las respuestas HTTP y los datos recibidos.

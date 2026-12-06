@@ -1,9 +1,10 @@
 import requests
+from utils.validaciones import validacion
 
 def test_obtener_usuario():
     respuesta = requests.get("https://jsonplaceholder.typicode.com/users/1", timeout=15 )
 
-    assert respuesta.status_code == 200
+    validacion(respuesta, 200)
 
     datos = respuesta.json()
 
@@ -23,7 +24,7 @@ def test_crear_usuario():
         json=nuevo_usuario, timeout=15 
     )
 
-    assert respuesta.status_code == 201
+    validacion(respuesta, 201)
 
     datos = respuesta.json()
 
@@ -37,7 +38,7 @@ def test_eliminar_usuario():
         "https://jsonplaceholder.typicode.com/users/1", timeout=15 
     )
 
-    assert respuesta.status_code == 200
+    validacion(respuesta, 200)
     assert respuesta.json() == {}
 
 def test_usuario_inexistente():
@@ -46,4 +47,19 @@ def test_usuario_inexistente():
         timeout=15
     )
 
-    assert respuesta.status_code == 404
+    validacion(respuesta, 404)
+
+def test_obtener_publicacion():
+    respuesta = requests.get(
+        "https://jsonplaceholder.typicode.com/posts/1",
+        timeout=15
+    )
+
+    validacion(respuesta, 200)
+
+    datos = respuesta.json()
+
+    assert isinstance(datos, dict)
+    assert "id" in datos
+    assert "title" in datos
+    assert "body" in datos
